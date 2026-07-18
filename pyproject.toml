@@ -1,0 +1,123 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dkrypt"
+version = "0.1.1"
+description = "AI-powered data format analyzer, decoder, binary analyzer, image analyzer and YARA scanner."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+authors = [
+    { name = "Kamesh S", email = "your-email@example.com" }
+]
+
+keywords = [
+    "ai",
+    "cybersecurity",
+    "forensics",
+    "decoder",
+    "encoding",
+    "binary",
+    "malware",
+    "yara",
+    "jwt",
+    "hash",
+    "steganography",
+    "python"
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Software Development :: Libraries"
+]
+
+dependencies = [
+    "typer>=0.16.0",
+    "rich>=14.0.0",
+    "numpy>=2.0.0",
+    "scikit-learn>=1.6.0",
+    "joblib>=1.5.0",
+
+    "Pillow>=11.0.0",
+
+    "lief>=0.16.0",
+    "pefile>=2024.8.26",
+
+    "pycryptodome>=3.23.0",
+
+    "requests>=2.32.0",
+    "beautifulsoup4>=4.13.0",
+    "lxml>=6.0.0",
+
+    "python-docx>=1.2.0",
+    "openpyxl>=3.1.5",
+    "PyPDF2>=3.0.1",
+
+    "oletools>=0.60.2",
+    "exifread>=3.3.1",
+
+    "colorama>=0.4.6",
+    "tqdm>=4.67.1"
+]
+
+[project.optional-dependencies]
+
+yara = [
+    "yara-python>=4.5.0"
+]
+
+magic = [
+    "python-magic>=0.4.27",
+    "python-magic-bin>=0.4.14; platform_system=='Windows'"
+]
+
+full = [
+    "yara-python>=4.5.0",
+    "python-magic>=0.4.27",
+    "python-magic-bin>=0.4.14; platform_system=='Windows'"
+]
+
+dev = [
+    "pytest>=8.0.0",
+    "build>=1.2.2",
+    "twine>=6.0.0",
+    "black>=25.0.0",
+    "flake8>=7.0.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/kamesh-the-hacker/dkrypt"
+Repository = "https://github.com/kamesh-the-hacker/dkrypt"
+Issues = "https://github.com/kamesh-the-hacker/dkrypt/issues"
+
+[project.scripts]
+dkrypt = "dkrypt.cli:app"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["dkrypt*"]
+
+[tool.setuptools.package-data]
+dkrypt = [
+    "ai/models/*.pkl",
+    "ai/rules/*.yar",
+    "dataset/*.txt"
+]
